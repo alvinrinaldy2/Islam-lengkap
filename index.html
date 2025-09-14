@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Al-Qur'an — NU-like</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b6b58">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">Qur'an NU - Lite</div>
+    <div class="controls">
+      <input id="search" placeholder="Cari surah..." aria-label="Cari surah">
+      <button id="themeToggle" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <div class="sidebar-header">Daftar Surah</div>
+      <div id="surahList" class="surah-list">Memuat...</div>
+    </aside>
+
+    <section class="content">
+      <div id="surahHeader" class="surah-header">Pilih surah untuk mulai</div>
+      <div class="meta-row">
+        <div id="surahInfo"></div>
+        <div class="player-controls">
+          <select id="reciterSelect" title="Pilih Qari"></select>
+          <button id="playAudio">▶️</button>
+          <button id="cacheAudio">⬇️ Cache</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="decFont">A-</button>
+        <button id="incFont">A+</button>
+        <button id="bookmarkListBtn">Bookmarks</button>
+      </div>
+
+      <div id="verses" class="verses">Ayat akan tampil di sini...</div>
+    </section>
+  </main>
+
+  <div id="bookmarkModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Bookmarks</h3>
+      <div id="bookmarkList"></div>
+      <button id="closeBookmarks">Tutup</button>
+    </div>
+  </div>
+
+  <audio id="audio" crossorigin="anonymous"></audio>
+
+  <footer class="footer">Demo — data dari api.quran.gading.dev · Untuk produksi, cek lisensi audio</footer>
+
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>console.log('SW registered')).catch(e=>console.warn('SW reg failed', e));
+}
+</script>
+</body>
+</html>
